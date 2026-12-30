@@ -968,11 +968,11 @@ NSUserDefaults *defaults;
             if (menuBarSetting==0) {
                 add=@"\n";
                 fsize=9;
-                [statusItem setLength:73];
+                [statusItem setLength:53];
             } else {
                 add=@" ";
                 fsize=11;
-                [statusItem setLength:116];
+                [statusItem setLength:96];
             }
 
             s_status=[[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@%@%@",temp,add,fan]];
@@ -992,11 +992,12 @@ NSUserDefaults *defaults;
 
             if ([statusItem respondsToSelector:@selector(button)]) {
                 [statusItem.button setAttributedTitle:s_status];
-                [statusItem.button setImage:menu_image];
-                [statusItem.button setImagePosition:NSImageLeft];
+                [statusItem.button setImage:nil];
+                [statusItem.button setAlternateImage:nil];
             } else {
                 [statusItem setAttributedTitle:s_status];
-                [statusItem setImage:menu_image];
+                [statusItem setImage:nil];
+                [statusItem setAlternateImage:nil];
             }
             break;
         }
@@ -1019,7 +1020,7 @@ NSUserDefaults *defaults;
             break;
 
         case 3:
-            [statusItem setLength:66];
+            [statusItem setLength:46];
             s_status=[[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@",temp]];
             {
                 NSFont *tempFont;
@@ -1033,16 +1034,17 @@ NSUserDefaults *defaults;
             if (setColor) [s_status addAttribute:NSForegroundColorAttributeName value:menuColor  range:NSMakeRange(0,[s_status length])];
             if ([statusItem respondsToSelector:@selector(button)]) {
                 [statusItem.button setAttributedTitle:s_status];
-                [statusItem.button setImage:menu_image];
-                [statusItem.button setImagePosition:NSImageLeft];
+                [statusItem.button setImage:nil];
+                [statusItem.button setAlternateImage:nil];
             } else {
                 [statusItem setAttributedTitle:s_status];
-                [statusItem setImage:menu_image];
+                [statusItem setImage:nil];
+                [statusItem setAlternateImage:nil];
             }
             break;
 
         case 4:
-            [statusItem setLength:85];
+            [statusItem setLength:65];
             s_status=[[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@",fan]];
             {
                 NSFont *rpmFont;
@@ -1056,11 +1058,12 @@ NSUserDefaults *defaults;
             if (setColor) [s_status addAttribute:NSForegroundColorAttributeName value:menuColor  range:NSMakeRange(0,[s_status length])];
             if ([statusItem respondsToSelector:@selector(button)]) {
                 [statusItem.button setAttributedTitle:s_status];
-                [statusItem.button setImage:menu_image];
-                [statusItem.button setImagePosition:NSImageLeft];
+                [statusItem.button setImage:nil];
+                [statusItem.button setAlternateImage:nil];
             } else {
                 [statusItem setAttributedTitle:s_status];
-                [statusItem setImage:menu_image];
+                [statusItem setImage:nil];
+                [statusItem setAlternateImage:nil];
             }
             break;
     }
