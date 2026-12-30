@@ -270,10 +270,12 @@ NSUserDefaults *defaults;
         // The About window title varies by locale but always contains "smcFanControl".
         if (![[win title] containsString:@"smcFanControl"]) continue;
         for (NSView *subview in [[win contentView] subviews]) {
-            // The old PayPal image button has no image and no action method left.
-            if ([subview isKindOfClass:[NSButton class]] &&
-                [(NSButton *)subview action] == NSSelectorFromString(@"paypal:")) {
-                [subview setHidden:YES];
+            // The old PayPal image button is left with no image, title or action.
+            if ([subview isKindOfClass:[NSButton class]]) {
+                NSButton *button = (NSButton *)subview;
+                if ([button image] == nil && [[button title] length] == 0 && [button action] == NULL) {
+                    [button setHidden:YES];
+                }
                 continue;
             }
             if (![subview isKindOfClass:[NSTextField class]]) continue;
