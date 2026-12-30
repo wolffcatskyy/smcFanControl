@@ -512,6 +512,9 @@ NSUserDefaults *defaults;
 
     // Build the menu entirely in code — ignore the nib menu items for the dropdown.
     // We keep theMenu as the IBOutlet but clear it and rebuild.
+    // The one nib item kept is the localized "Info & Support" submenu
+    // (About, FAQ, License, Homepage, Check for updates).
+    NSMenuItem *infoItem = [self infoMenuItem];
     [theMenu removeAllItems];
     [theMenu setDelegate:self];
     [statusItem setMenu:theMenu];
@@ -634,6 +637,11 @@ NSUserDefaults *defaults;
     [prefsItem setTarget:self];
     [theMenu addItem:prefsItem];
 
+    // --- Info & Support ---
+    if (infoItem) {
+        [theMenu addItem:infoItem];
+    }
+
     // --- Separator ---
     [theMenu addItem:[NSMenuItem separatorItem]];
 
@@ -644,6 +652,34 @@ NSUserDefaults *defaults;
         keyEquivalent:@""];
     [quitItem setTarget:self];
     [theMenu addItem:quitItem];
+}
+
+/// Find the nib's "Info & Support" item and prepare it for the status menu.
+-(NSMenuItem *)infoMenuItem {
+    for (NSMenuItem *item in [theMenu itemArray]) {
+        NSMenu *submenu = [item submenu];
+        if (!submenu || [submenu indexOfItemWithTarget:self andAction:@selector(updateCheck:)] < 0) {
+            continue;
+        }
+        for (NSMenuItem *entry in [[submenu itemArray] copy]) {
+            if ([entry action] == @selector(resetSettings:)) {
+                // Not offered from this menu: it deletes all settings and favorites.
+                [submenu removeItem:entry];
+            } else if ([entry action] == @selector(makeKeyAndOrderFront:)) {
+                // A menu bar app is not active, so activate it or the window opens behind others.
+                [entry setRepresentedObject:[entry target]];
+                [entry setTarget:self];
+                [entry setAction:@selector(openInfoWindow:)];
+            }
+        }
+        return item;
+    }
+    return nil;
+}
+
+- (void)openInfoWindow:(NSMenuItem *)sender {
+    [NSApp activateIgnoringOtherApps:YES];
+    [(NSWindow *)[sender representedObject] makeKeyAndOrderFront:nil];
 }
 
 #pragma mark **OCLP Toggle**
@@ -1252,6 +1288,7 @@ NSUserDefaults *defaults;
 
 - (IBAction)updateCheck:(id)sender{
     // TODO: Implement GitHub Releases-based update check
+    [NSApp activateIgnoringOtherApps:YES];
     NSAlert *alert = [[NSAlert alloc] init];
     [alert setMessageText:@"Check for Updates"];
     [alert setInformativeText:@"Visit the GitHub releases page to check for updates."];
