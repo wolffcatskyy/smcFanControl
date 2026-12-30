@@ -273,6 +273,14 @@ NSUserDefaults *defaults;
         // The About window title varies by locale but always contains "smcFanControl".
         if (![[win title] containsString:@"smcFanControl"]) continue;
         for (NSView *subview in [[win contentView] subviews]) {
+            // The old PayPal image button is left with no image, title or action.
+            if ([subview isKindOfClass:[NSButton class]]) {
+                NSButton *button = (NSButton *)subview;
+                if ([button image] == nil && [[button title] length] == 0 && [button action] == NULL) {
+                    [button setHidden:YES];
+                }
+                continue;
+            }
             if (![subview isKindOfClass:[NSTextField class]]) continue;
             NSTextField *tf = (NSTextField *)subview;
             NSString *text = [tf stringValue] ?: @"";
@@ -986,6 +994,17 @@ NSUserDefaults *defaults;
             }
             [s_status addAttribute:NSFontAttributeName value:menuFont range:NSMakeRange(0,[s_status length])];
             [s_status addAttribute:NSParagraphStyleAttributeName value:paragraphStyle range:NSMakeRange(0,[s_status length])];
+
+            // Two lines at the default line height are taller than the menu bar on
+            // macOS 11+, which pushes the temperature off the top. Tighten and lower them.
+            if (menuBarSetting==0) {
+                if (@available(macOS 11.0, *)) {
+                    [paragraphStyle setMinimumLineHeight:9];
+                    [paragraphStyle setMaximumLineHeight:9];
+                    [s_status addAttribute:NSParagraphStyleAttributeName value:paragraphStyle range:NSMakeRange(0,[s_status length])];
+                    [s_status addAttribute:NSBaselineOffsetAttributeName value:@(-3) range:NSMakeRange(0,[s_status length])];
+                }
+            }
 
             if (setColor) [s_status addAttribute:NSForegroundColorAttributeName value:menuColor  range:NSMakeRange(0,[s_status length])];
 
